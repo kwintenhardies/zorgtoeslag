@@ -1,0 +1,199 @@
+<html lang="nl" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Calibri, Candara, Segoe, Segoe UI, Optima, Arial, sans-serif;
+      }
+
+      .visuallyhidden {
+        border: 0;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+      }
+
+      #het-mag,
+      #het-mag-misschien,
+      #het-mag-niet {
+        display: none;
+      }
+
+      .question-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 30px;
+        width: 90%;
+        margin: 0 auto;
+        border-bottom: 1px solid black;
+      }
+      .question-wrapper:last-child {
+        border-bottom: none;
+      }
+
+      .question-wrapper .switch {
+        position: relative;
+        display: inline-block;
+        width: 100px;
+        height: 52px;
+        margin-left: auto;
+        flex-grow: 0;
+        flex-shrink: 0;
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+
+      .question-wrapper .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: red;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        border: 1px solid black;
+      }
+
+      .question-wrapper .slider:before {
+        position: absolute;
+        content: "";
+        height: 50px;
+        width: 50px;
+        left: 0;
+        bottom: 0;
+        background-color: white;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+      }
+
+      .question-wrapper .slider .yes,
+      .question-wrapper .slider .no {
+        flex: 1;
+      }
+
+      .question-wrapper input:checked + .slider {
+        background-color: green;
+      }
+
+      .question-wrapper input:checked + .slider:before {
+        -webkit-transform: translateX(48px);
+        -ms-transform: translateX(48px);
+        transform: translateX(48px);
+      }
+
+      /* Rounded sliders */
+      .question-wrapper .slider.round {
+        border-radius: 50px;
+      }
+
+      .question-wrapper .slider.round:before {
+        border-radius: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="zorgtoeslag-checklist">
+      <div class="question-wrapper">
+        <h3>Is er een diagnostisch traject doorlopen waarbij een arts een diagnose stelde voor jouw kind?</h3>
+        <label class="switch" for="zorgtoeslag-q1">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q1" name="zorgtoeslag-q1" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+      <div class="question-wrapper">
+        <h3>Krijgt je kind leersteun of zit je kind in het buitengewoon onderwijs?</h3>
+        <label class="switch" for="zorgtoeslag-q2">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q2" name="zorgtoeslag-q2" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+      <div class="question-wrapper">
+        <h3>Moet je kind meer dan 1x per week naar therapie of medische controle, gedurende meer dan 3 maanden?</h3>
+        <label class="switch" for="zorgtoeslag-q3">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q3" name="zorgtoeslag-q3" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+      <div class="question-wrapper">
+        <h3>Krijgt je kind dagelijks therapieën thuis?</h3>
+        <label class="switch" for="zorgtoeslag-q4">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q4" name="zorgtoeslag-q4" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+      <div class="question-wrapper">
+        <h3>Zijn er motorische, psychische of zintuigelijke problemen die het kind belemmeren in dagelijkse activiteiten zoals sport, spel …</h3>
+        <label class="switch" for="zorgtoeslag-q5">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q5" name="zorgtoeslag-q5" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+      <div class="question-wrapper">
+        <h3>Neemt je kind minstens 6 maanden onafgebroken 3 soorten medicatie per dag?</h3>
+        <label class="switch" for="zorgtoeslag-q6">
+          <input type="checkbox" class="checker visuallyhidden" id="zorgtoeslag-q6" name="zorgtoeslag-q6" />
+          <span class="slider round">
+            <span class="yes" data-weight="1">Ja</span>
+            <span class="no" data-weight="0">Nee</span>
+          </span>
+        </label>
+      </div>
+    </form>
+    <div class="toggler-advise" id="het-mag">We raden je aan om een aanvraag op te starten.</div>
+    <div class="toggler-advise" id="het-mag-misschien">De situatie is moeilijk te screenen met deze tool. een aanvraag is misschien zinvol</div>
+    <div class="toggler-advise" id="het-mag-niet">Een aanvraag lijkt op dit moment weinig zinvol.</div>
+    <div id="counter">0 punten</div>
+  </body>
+  <script>
+    $(document).ready(function () {
+      $("#zorgtoeslag-checklist .checker").on("change", function () {
+        $(".toggler-advise").hide();
+        var boxes = $(":checkbox:checked");
+        var counter = 0;
+        $("#counter").text(counter);
+        $(boxes).each(function (index, value) {
+          counter = counter + parseInt($(this).next().find(".yes").attr("data-weight"));
+        });
+        $("#counter").text(counter);
+
+        if (counter >= 4) {
+          $("#het-mag").toggle();
+        } else if (counter > 1 && counter <= 3) {
+          $("#het-mag-misschien").toggle();
+        } else {
+          $("#het-mag-niet").toggle();
+        }
+      });
+    });
+  </script>
+</html>
